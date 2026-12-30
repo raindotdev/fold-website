@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import { Button, buttonVariants } from '@/components/ui/button';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 
 const repository = 'https://github.com/raindotdev/Fold';
 const releaseVersion = '4.5.0';
@@ -14,33 +16,61 @@ const privacy = `${repository}/blob/main/docs/privacy.md`;
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Save PDFs, Word files and PowerPoint slides from Parul University eLearning for offline study. Fold is a free desktop browser extension.">
-  <meta name="theme-color" content="#f7f7f2">
-  <title>Fold — Your classroom, offline</title>
+  <title>Fold — Class files, offline</title>
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <script is:inline>
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    let choice;
+    try { choice = localStorage.getItem('fold-theme'); } catch {}
+    if (choice !== 'dark' && choice !== 'light') choice = null;
+
+    function applyTheme() {
+      const dark = choice ? choice === 'dark' : system.matches;
+      document.documentElement.classList.toggle('dark', dark);
+      document.getElementById('theme-toggle')?.setAttribute('aria-pressed', String(dark));
+    }
+
+    applyTheme();
+    system.addEventListener('change', applyTheme);
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggle = document.getElementById('theme-toggle');
+      if (!toggle) return;
+      applyTheme();
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => {
+        choice = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+        try { localStorage.setItem('fold-theme', choice); } catch {}
+        applyTheme();
+      });
+    });
+  </script>
 </head>
 <body>
   <header class="wrap topbar flex items-center justify-between gap-4">
     <a class="brand inline-flex items-center no-underline" href="/"><img src="/icon.svg" width="32" height="32" alt="">Fold</a>
-    <nav class="flex flex-wrap" aria-label="Main navigation">
-      <a href="#install">Install guide</a>
-      <a href={repository}>GitHub <span aria-hidden="true">↗</span></a>
-    </nav>
+    <div class="flex items-center gap-3 sm:gap-5">
+      <nav class="flex flex-wrap" aria-label="Main navigation">
+        <a href="#install">Install</a>
+        <a href="#use">Usage</a>
+      </nav>
+      <Button id="theme-toggle" type="button" variant="outline" size="sm" aria-pressed="false" hidden>Dark mode</Button>
+    </div>
   </header>
 
   <main class="wrap">
     <section class="hero grid items-center" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow portal"><span></span> For Parul University eLearning</p>
-        <h1 id="hero-title">Your classroom,<br><em>offline.</em></h1>
-        <p class="intro">Save lecture PDFs, Word documents and slides in one go. Fold puts them in subject folders so they’re there when you need them.</p>
+        <h1 id="hero-title">Class files,<br><em>offline.</em></h1>
+        <p class="intro">Download PDFs, Word documents and PowerPoint slides together. Fold sorts them by subject in <code>Downloads/Uni/</code>.</p>
         <div class="actions flex flex-wrap items-center">
-          <a class="button inline-flex items-center no-underline" href={download}>
+          <a class={buttonVariants({ size: 'lg' })} href={download}>
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 15v5h14v-5"/></svg>
             Download Fold
           </a>
           <a class="text-link inline-flex items-center" href="#install">How to install <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="release"><span>Canary {tag}</span> <span>Early build · Desktop Chromium</span></p>
+        <p class="release"><span>Canary {tag}</span> <span>Desktop Chromium</span></p>
       </div>
 
       <figure class="preview relative isolate grid place-items-center overflow-hidden">
@@ -53,43 +83,52 @@ const privacy = `${repository}/blob/main/docs/privacy.md`;
           <circle cx="312" cy="264" r="204" fill="none" stroke="#b5c9ff" stroke-opacity=".62" stroke-dasharray="2 6"/>
           <path d="M76 264h16m-8-8v16m444-8h16m-8-8v16M304 60h16m-8-8v16m-8 400h16m-8-8v16" stroke="#d8e3ff" stroke-opacity=".8"/>
         </svg>
-        <span class="preview-index" aria-hidden="true"><span></span> FOLD / 01</span>
-        <span class="preview-file file-pdf" aria-hidden="true">.PDF</span>
-        <span class="preview-file file-pptx" aria-hidden="true">.PPTX</span>
-        <img class="popup" src="/list.png" width="392" height="556" alt="Fold popup with two lecture files selected and a button to download both.">
-        <figcaption>01 / File selection</figcaption>
+        <img class="popup popup-light" src="/list.png" width="392" height="556" alt="Fold with two lecture files selected for download.">
+        <img class="popup popup-dark" src="/dark.png" width="392" height="556" alt="Fold’s dark popup with one lecture file selected for download.">
       </figure>
     </section>
 
-    <section class="facts grid" aria-label="What Fold does">
-      <div><p class="eyebrow">01 / File types</p><p>PDFs, Word and PowerPoint.</p></div>
-      <div><p class="eyebrow">02 / Batch downloads</p><p>Save one file or several.</p></div>
-      <div><p class="eyebrow">03 / Filing</p><p>Find them in <code>Downloads/Uni/</code>.</p></div>
-    </section>
-
-    <section class="install grid" id="install" aria-labelledby="install-title">
-      <div class="section-copy">
-        <p class="eyebrow">Setup / Desktop</p>
-        <h2 id="install-title">Get Fold running.</h2>
-        <p>The Canary build is a manual install. Use a current desktop version of Chrome, Edge or Brave that allows unpacked extensions.</p>
-        <a class="text-link inline-flex items-center" href={releaseNotes}>Read the release notes <span aria-hidden="true">↗</span></a>
-      </div>
-      <ol class="steps">
-        <li><div><h3>Extract the download</h3><p>Unzip Fold into a folder you’ll keep. Look for <code>manifest.json</code> inside.</p></div></li>
-        <li><div><h3>Load it in your browser</h3><p>Open your browser’s Extensions page, such as <code>chrome://extensions</code>. Turn on <strong>Developer mode</strong>, select <strong>Load unpacked</strong>, then choose the extracted folder.</p></div></li>
-        <li><div><h3>Open a classroom topic</h3><p>Disable any older copy of Fold and pin the new one. Sign in to Parul eLearning, refresh the tab and open Fold. Its guide appears on first launch.</p></div></li>
-      </ol>
-    </section>
+    <div class="guides grid gap-5">
+      <section id="install" aria-labelledby="install-title">
+        <Card className="h-full gap-4">
+          <CardHeader>
+            <h2 id="install-title">Install Fold</h2>
+            <p>Use a current desktop version of Chrome, Edge or Brave that allows unpacked extensions.</p>
+          </CardHeader>
+          <CardContent>
+            <ol class="steps">
+              <li><a href={download}>Download the Canary ZIP</a> and extract it to a folder you’ll keep. The folder must contain <code>manifest.json</code>.</li>
+              <li>Open your browser’s Extensions page: <code>chrome://extensions</code>, <code>edge://extensions</code>, or <code>brave://extensions</code>.</li>
+              <li>Turn on <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, and select the extracted folder.</li>
+              <li>Disable any older copy of Fold, pin the new copy, and reload any open Parul eLearning tabs.</li>
+            </ol>
+          </CardContent>
+        </Card>
+      </section>
+      <section id="use" aria-labelledby="use-title">
+        <Card className="h-full gap-4">
+          <CardHeader>
+            <h2 id="use-title">Use Fold</h2>
+            <p>Sign in to <a href="https://elearning.paruluniversity.ac.in/">Parul eLearning</a> in the same browser where you installed Fold.</p>
+          </CardHeader>
+          <CardContent>
+            <ol class="steps">
+              <li>Go to <strong>My classrooms</strong>, choose a subject, and open a <strong>Classwork</strong> topic.</li>
+              <li>Click Fold in the browser toolbar. On first launch, click <strong>Done</strong> to close the guide.</li>
+              <li>Tick the files you want or click <strong>Select all</strong>. If a document is already open in the viewer, you can save just that file.</li>
+              <li>Click <strong>Download</strong> in Fold and keep the topic open until the batch finishes. Find the files in <code>Uni</code> inside your browser’s download folder, under the subject name.</li>
+            </ol>
+          </CardContent>
+        </Card>
+      </section>
+    </div>
 
     <section class="questions grid" aria-labelledby="questions-title">
-      <div class="section-copy">
-        <p class="eyebrow">Good to know</p>
-        <h2 id="questions-title">A few details.</h2>
-      </div>
+      <h2 id="questions-title">Troubleshooting</h2>
       <div class="answers">
-        <details><summary>Does Fold work on my phone?</summary><p>No. This ZIP is for desktop Chromium browsers that support unpacked extensions. It’s not for mobile Chrome, Safari or Firefox.</p></details>
-        <details><summary>What if a file doesn’t show up?</summary><p>Open items labeled <strong>Link</strong> once in the portal so Fold can recognize them. For items labeled <strong>Download</strong>, use the portal’s own button.</p></details>
-        <details><summary>Does Fold see my password?</summary><p>No. You sign in directly to Parul eLearning. Fold reads classroom information needed to identify the files you select, but it doesn’t collect passwords or send classroom information to the developer. <a href={privacy}>Read the privacy policy</a>.</p></details>
+        <details><summary>Fold shows no files</summary><p>Make sure you’re signed in and have a Classwork topic open. Reload the portal tab, then reopen Fold.</p></details>
+        <details><summary>A file is missing</summary><p>For an item labeled <strong>Link</strong>, open it in the portal once, then check Fold again. For an item labeled <strong>Download</strong>, use the portal’s own button. Fold can’t save an item if the portal has no file for it.</p></details>
+        <details><summary>My browser can’t load the ZIP</summary><p>Extract it first and select the folder that contains <code>manifest.json</code>. Fold doesn’t support mobile browsers, Safari, or Firefox.</p></details>
       </div>
     </section>
   </main>
@@ -97,6 +136,8 @@ const privacy = `${repository}/blob/main/docs/privacy.md`;
   <footer class="wrap footer flex items-center justify-between gap-4">
     <div><a class="brand inline-flex items-center no-underline" href="/"><img src="/icon.svg" width="28" height="28" alt="">Fold</a><p>Made by <a href="https://github.com/raindotdev">Shashi</a>. Not affiliated with Parul University.</p></div>
     <nav class="flex flex-wrap" aria-label="Footer navigation">
+      <a href={releaseNotes}>Release notes</a>
+      <a href={repository}>GitHub</a>
       <a href={`${repository}/issues`}>Report an issue</a>
       <a href={privacy}>Privacy</a>
     </nav>

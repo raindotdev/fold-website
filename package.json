@@ -12,10 +12,18 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^7.5.5"
+    "@astrojs/react": "^7.1.11",
+    "astro": "^7.5.5",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "radix-ui": "^1.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "tailwindcss": "^4.3.5"
   }
 }

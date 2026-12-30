@@ -1,6 +1,6 @@
 # Fold website
 
-The landing page for [Fold](https://github.com/raindotdev/Fold), a desktop Chromium extension for Parul University eLearning. Astro builds a static site, and Tailwind CSS handles the base styling and layout. There is no backend or client-side JavaScript.
+The landing page for [Fold](https://github.com/raindotdev/Fold), a desktop Chromium extension for Parul University eLearning. Astro renders the site and its shadcn/ui components to static HTML. Tailwind CSS styles the page, and a small browser script remembers the light or dark theme. There is no backend.
 
 ## Run locally
 
